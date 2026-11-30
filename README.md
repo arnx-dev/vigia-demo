@@ -24,11 +24,15 @@ There is no vendor list to maintain: vigia finds Stripe, Firecrawl, Resend and A
 
 ## Try it
 
+This repository has the [vigia-watch](https://github.com/apps/vigia-watch) GitHub App installed. The App opens an issue for each vendor change that hits the code,
+checks every pull request (see pull request #1) and mails the address in `.vigia/config.yaml`.
+
+From a terminal:
+
 ```sh
 git clone https://github.com/arnx-dev/vigia.git && cd vigia && npm ci && npm run build && cd ..
 cd vigia-demo
-node ../vigia/dist/cli.js scan
+node ../vigia/dist/cli.js
 ```
 
-`scan` needs no key and no network: it matches the stored changes against the code. `watch` (daily, in `.github/workflows/vigia-watch.yml`) is the step that reads the vendor pages and needs `FIRECRAWL_API_KEY`.
-Here it runs only when the repository variable `VIGIA_WATCH` is `on`, since each run spends Firecrawl credits. With `VIGIA_EMAIL_TO`, `VIGIA_EMAIL_FROM` and the `RESEND_API_KEY` secret set, the same workflow mails the affected calls through Resend.
+It needs no key. The vendor pages are read once a day on vigia's server, through Firecrawl.
